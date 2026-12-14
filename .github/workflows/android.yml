@@ -1,0 +1,64 @@
+name: Android (APK + AAB)
+
+on:
+  workflow_dispatch: {}
+  push:
+    tags: ['v*']
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      HAS_KEYSTORE: ${{ secrets.KEYSTORE_BASE64 != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+
+      - name: Paketləri qur
+        run: npm ci --no-audit --no-fund
+
+      - name: Sayt fayllarını Android layihəsinə köçür
+        run: npx cap sync android
+
+      - name: Versiya
+        run: |
+          VER=$(node -p "require('./package.json').version")
+          CODE=$((100 + ${{ github.run_number }}))
+          cd android/app
+          sed -i "s/versionCode [0-9]*/versionCode $CODE/" build.gradle
+          sed -i "s/versionName \"[^\"]*\"/versionName \"$VER\"/" build.gradle
+          grep -E "versionCode|versionName" build.gradle
+
+      - name: Sınaq APK (debug)
+        run: cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+
+      - name: Açarı hazırla
+        if: env.HAS_KEYSTORE == 'true'
+        run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > $RUNNER_TEMP/agropulse.jks
+
+      - name: Play Market üçün imzalı AAB və APK
+        if: env.HAS_KEYSTORE == 'true'
+        env:
+          KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+          KS_ALIAS: ${{ secrets.KEY_ALIAS }}
+          K_PASS: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          cd android
+          ./gradlew bundleRelease assembleRelease --no-daemon \
+            -Pandroid.injected.signing.store.file=$RUNNER_TEMP/agropulse.jks \
+            -Pandroid.injected.signing.store.password="$KS_PASS" \
+            -Pandroid.injected.signing.key.alias="$KS_ALIAS" \
+            -Pandroid.injected.signing.key.password="$K_PASS"
+          rm -f $RUNNER_TEMP/agropulse.jks
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AgroPulse-android
+          path: |
+            android/app/build/outputs/apk/debug/*.apk
+            android/app/build/outputs/apk/release/*.apk
+            android/app/build/outputs/bundle/release/*.aab
+          if-no-files-found: warn

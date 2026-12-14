@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "322568348987",
+    "project_id": "agropulse-fe349",
+    "storage_bucket": "agropulse-fe349.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:322568348987:android:1b49e29332582d4bd1831e",
+        "android_client_info": {
+          "package_name": "az.agropulse.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB3OayqwHdAjZm7_Pk2xw4LASx-ib4Uk-o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

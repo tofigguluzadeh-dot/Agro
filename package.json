@@ -1,0 +1,44 @@
+{
+  "name": "agropulse",
+  "version": "1.1.0",
+  "description": "AgroPulse — əkinçilik idarəetmə platforması",
+  "author": "Tofig Guluzadeh <tofig.guluzadeh@gmail.com>",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis --publish never",
+    "android:sync": "npx cap sync android",
+    "android:open": "npx cap open android",
+    "serve": "npx http-server web -p 8080 -c-1"
+  },
+  "devDependencies": {
+    "@capacitor/android": "8.6.2",
+    "@capacitor/cli": "8.6.2",
+    "@capacitor/core": "8.6.2",
+    "@capacitor/push-notifications": "8.1.3",
+    "electron": "33.4.11",
+    "electron-builder": "26.0.12"
+  },
+  "build": {
+    "appId": "az.agropulse.app",
+    "productName": "AgroPulse",
+    "copyright": "© 2026 Tofig Guluzadeh",
+    "files": ["electron/**", "web/**", "package.json"],
+    "directories": { "output": "dist", "buildResources": "build" },
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "build/icon.ico",
+      "artifactName": "AgroPulse-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "AgroPulse"
+    }
+  }
+}

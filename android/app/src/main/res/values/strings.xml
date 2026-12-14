@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">AgroPulse</string>
+    <string name="title_activity_main">AgroPulse</string>
+    <string name="package_name">az.agropulse.app</string>
+    <string name="custom_url_scheme">az.agropulse.app</string>
+</resources>

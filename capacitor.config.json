@@ -1,0 +1,7 @@
+{
+  "appId": "az.agropulse.app",
+  "appName": "AgroPulse",
+  "webDir": "web",
+  "android": { "allowMixedContent": false },
+  "server": { "androidScheme": "https" }
+}

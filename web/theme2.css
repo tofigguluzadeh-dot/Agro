@@ -1,0 +1,186 @@
+/* AgroPulse – yeni dizayn (dashboard üslubu). Silmək üçün index.html-dən bu faylın bağlantısını çıxarmaq kifayətdir. */
+:root{--bg:#eef3ee;--card:#fff;--ink:#17261d;--mut:#667a6d;--line:#e3ebe4;--g:#1f6b3f;--gd:#123524;--ac:#cdf56b;--hi:#eef5ee;--sh:0 2px 14px rgba(20,60,40,.07)}
+@media(prefers-color-scheme:dark){:root{--bg:#0a110d;--card:#131d17;--ink:#e8f1ea;--mut:#93a89a;--line:#22322a;--g:#5cc486;--gd:#0c2217;--hi:#1a2a21;--sh:0 2px 14px rgba(0,0,0,.35)}}
+body:not(.out){font-family:Manrope,system-ui,sans-serif}
+/* kartlar */
+body:not(.out) .card,body:not(.out) .kp div{background:rgba(255,255,255,.42)!important;-webkit-backdrop-filter:blur(10px) saturate(1.2)!important;backdrop-filter:blur(10px) saturate(1.2)!important;border:1px solid rgba(255,255,255,.55)!important;border-radius:20px!important;box-shadow:0 4px 20px rgba(20,60,40,.08)}
+@media(prefers-color-scheme:dark){body:not(.out) .card,body:not(.out) .kp div{background:rgba(26,37,30,.52)!important;border-color:rgba(255,255,255,.1)!important}}
+body:not(.out) .card{padding:20px}
+body:not(.out) .card.welcome{background:linear-gradient(135deg,rgba(20,64,42,.84),rgba(44,122,75,.78))!important;color:#fff;border-radius:24px!important;padding:24px}
+body:not(.out) .card.welcome .wx{background:rgba(255,255,255,.14)}
+body:not(.out) .card .mut,body:not(.out) .mut,body:not(.out) .kp span,body:not(.out) .th,body:not(.out) .empty{color:#27382e!important}
+@media(prefers-color-scheme:dark){body:not(.out) .card .mut,body:not(.out) .mut,body:not(.out) .kp span,body:not(.out) .th,body:not(.out) .empty{color:var(--mut)!important}}
+body:not(.out) .card.welcome .mut{color:#cfe8d6!important}
+body:not(.out) .kp{gap:14px}
+body:not(.out) .kp div{padding:18px 20px}
+body:not(.out) .kp b{font-size:32px;line-height:1.1;color:var(--ink)!important;font-weight:800}
+body:not(.out) .kp span{font-size:13px;font-weight:600}
+body:not(.out) .kp div:first-child b{color:var(--g)!important}
+body:not(.out) h2{font-size:20px;font-weight:800;letter-spacing:-.2px}
+body:not(.out) h3{border:0;color:var(--g);font-size:13px;text-transform:uppercase;letter-spacing:.6px;margin:18px 0 8px}
+/* giriş sahələri və düymələr */
+body:not(.out) .card input,body:not(.out) .card select,body:not(.out) .card textarea,body:not(.out) input,body:not(.out) select,body:not(.out) textarea{background:rgba(255,255,255,.66)!important;color:var(--ink)!important;border:1px solid rgba(0,0,0,.06);border-radius:12px;padding:10px 12px}
+@media(prefers-color-scheme:dark){body:not(.out) input,body:not(.out) select,body:not(.out) textarea{background:rgba(18,26,21,.7)!important}}
+body:not(.out) input:focus,body:not(.out) select:focus,body:not(.out) textarea:focus{outline:0;border-color:var(--g);box-shadow:0 0 0 3px rgba(31,107,63,.15)}
+body:not(.out) .btn{background:var(--g);color:#fff!important;border-radius:99px;padding:10px 20px;font-weight:700;transition:filter .15s}
+body:not(.out) .btn:hover{filter:brightness(1.1)}
+body:not(.out) .btn.s,body:not(.out) .card .btn.s{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)}
+body:not(.out) .ib{border-radius:10px;background:var(--hi);border:0}
+body:not(.out) .msg{border-radius:14px}
+body:not(.out) details{border-radius:14px}
+/* cədvəllər */
+body:not(.out) th{text-transform:uppercase;font-size:11px;letter-spacing:.5px;color:var(--mut);border-bottom:1px solid var(--line)}
+body:not(.out) td{border-bottom:1px solid var(--line)}
+body:not(.out) tr:hover td{background:var(--hi)}
+body:not(.out) .tag{border-radius:99px}
+/* yan panel (sidebar): kompüter və planşetdə ikonlar, telefonda tam gizli; ☰ ilə açılır */
+:root{--sbw:72px;--sat:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px));--sab:max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px))}
+body{--hw:72px}
+body.sbo{--hw:250px}
+body:not(.out) header{position:fixed!important;left:0;top:0;bottom:0;width:var(--hw);z-index:100;display:flex;flex-direction:column;background:none!important;padding:calc(18px + var(--sat)) 10px calc(84px + var(--sab))!important;overflow:hidden;border-radius:0 26px 26px 0;box-shadow:8px 0 30px rgba(0,0,0,.12);transition:width .22s,left .22s}
+body:not(.out) header::before{content:"";position:fixed;left:0;top:0;bottom:0;width:var(--hw);z-index:-1;border-radius:0 26px 26px 0;background:linear-gradient(180deg,rgba(18,53,36,.66),rgba(11,34,23,.74));-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border-right:1px solid rgba(255,255,255,.14);transition:width .22s,left .22s;pointer-events:none}
+body:not(.out) header .hb{flex:none;display:block;width:100%}
+body:not(.out) header h1{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 6px;padding:0 6px;font-size:21px}
+body:not(.out) header h1 .pill{margin:0 0 0 2px;color:#e6f5ea}
+/* menyu siyahısı: yalnız bu hissə sürüşür, profilin altına düşmür */
+body:not(.out) nav{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto;margin-top:14px;gap:4px;width:100%;scrollbar-width:none;overscroll-behavior:contain;-webkit-mask-image:linear-gradient(#000 calc(100% - 22px),transparent);mask-image:linear-gradient(#000 calc(100% - 22px),transparent);padding-bottom:18px}
+body:not(.out) nav::-webkit-scrollbar{display:none}
+body:not(.out) nav button{display:flex;align-items:center;gap:12px;width:100%;flex:none;text-align:left;padding:12px 14px;border:0;border-bottom:0!important;border-radius:12px;background:none;color:#cfe3d5;font-size:14.5px;white-space:nowrap;touch-action:manipulation}
+body:not(.out) nav button .ni{width:20px;height:20px;flex:none}
+body:not(.out) nav button:not(.on):hover{background:rgba(255,255,255,.08);color:#fff}
+body:not(.out) nav button.on{background:var(--ac);color:#123524!important}
+body:not(.out) nav button.on svg{stroke:#123524}
+/* yuxarı sağ: zəng, yenilə */
+body:not(.out) header .u{position:fixed;top:calc(16px + var(--sat));right:20px;z-index:99;display:flex;gap:10px;align-items:center;background:none;box-shadow:none;padding:0;width:auto;float:none}
+body:not(.out) header .u .ib{width:44px;height:44px;margin:0;border-radius:14px;background:var(--card);color:var(--ink);border:0;box-shadow:var(--sh)}
+body:not(.out) header .u .ib svg{stroke:currentColor}
+body:not(.out) header .u #lang,body:not(.out) header .u select{background:var(--card);color:var(--ink)}
+/* profil – panelin aşağısında sabit */
+body:not(.out) header .u .uc{position:fixed;left:10px;bottom:calc(14px + var(--sab));width:calc(var(--hw) - 20px);z-index:101;display:flex;align-items:center;gap:10px;padding:10px;border-radius:16px;background:rgba(255,255,255,.14);color:#fff;overflow:hidden;transition:width .22s}
+body:not(.out) header .u .uc>span{display:block}
+body:not(.out) header .u .uc b{display:block;color:#fff;font-size:13.5px;max-width:none}
+body:not(.out) header .u .uc em{display:block;background:none;padding:0;margin-top:1px;color:#a6e3b5;font-size:11px;text-transform:none;font-weight:600}
+body:not(.out) header .u .uc::after{content:"⋮";margin-left:auto;font-size:20px;opacity:.7;line-height:1}
+body:not(.out) header .u .av{width:40px;height:40px;flex:none;background:var(--ac);color:#123524;font-size:14px}
+/* mətn sahəsi */
+body:not(.out) main{margin:0 0 0 var(--sbw);max-width:none;padding:calc(80px + var(--sat)) 28px calc(60px + var(--sab));transition:margin .22s}
+body:not(.out) #app{max-width:1240px;margin:0 auto}
+/* menyu düyməsi və pərdə */
+#mt,#sbk{display:none}
+body:not(.out) #mt{display:flex;position:fixed;top:calc(16px + var(--sat));left:calc(var(--sbw) + 14px);z-index:98;width:44px;height:44px;align-items:center;justify-content:center;border:0;border-radius:14px;background:var(--card);color:var(--ink);box-shadow:var(--sh);cursor:pointer;transition:left .22s;touch-action:manipulation}
+#mt svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+body:not(.out) #sbk{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:99}
+/* kompüter: açılanda məzmunu itələyir */
+@media(min-width:1000px){body.sbo{--sbw:250px}}
+@media(max-width:999px){body:not(.out) main{padding:calc(80px + var(--sat)) 14px calc(60px + var(--sab))}body.sbo:not(.out) #sbk{display:block}}
+/* kompüter + planşet: bağlı vəziyyətdə yalnız ikonlar */
+@media(min-width:600px){
+ body:not(.out):not(.sbo) header h1 .bn,body:not(.out):not(.sbo) header h1 .pill{display:none}
+ body:not(.out):not(.sbo) header h1{padding:0;justify-content:center}
+ body:not(.out):not(.sbo) nav button{font-size:0;gap:0;justify-content:center;padding:12px 0}
+ body:not(.out):not(.sbo) nav button .ni{width:22px;height:22px}
+ body:not(.out):not(.sbo) header .u .uc{padding:6px;justify-content:center}
+ body:not(.out):not(.sbo) header .u .uc>span,body:not(.out):not(.sbo) header .u .uc::after{display:none}
+}
+/* telefon (sayt və APK eyni): ikon zolağı görünür; ☰ ilə açılır */
+@media(max-width:599px){
+ body{--sbw:62px;--hw:62px}
+ body.sbo{--hw:250px}
+ body:not(.out) header{padding-left:7px;padding-right:7px}
+ body.sbo:not(.out) header{padding-left:10px;padding-right:10px}
+ body:not(.out) header .u .uc{left:7px;width:calc(var(--hw) - 14px)}
+ body.sbo:not(.out) header .u .uc{left:10px;width:calc(var(--hw) - 20px)}
+ body:not(.out) #mt{left:calc(var(--sbw) + 10px)}
+ body:not(.out) header .u{right:12px}
+}
+@media(max-width:599px){
+ body:not(.out):not(.sbo) header h1 .bn,body:not(.out):not(.sbo) header h1 .pill{display:none}
+ body:not(.out):not(.sbo) header h1{padding:0;justify-content:center}
+ body:not(.out):not(.sbo) nav button{font-size:0;gap:0;justify-content:center;padding:12px 0}
+ body:not(.out):not(.sbo) nav button .ni{width:22px;height:22px}
+ body:not(.out):not(.sbo) header .u .uc{padding:6px;justify-content:center}
+ body:not(.out):not(.sbo) header .u .uc>span,body:not(.out):not(.sbo) header .u .uc::after{display:none}
+}
+#sup{bottom:calc(16px + var(--sab))!important}
+
+/* giriş ekranı */
+body.out{background:#dbe9d6!important}
+body.out::before{content:"";position:fixed;left:0;top:0;right:0;bottom:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,.22)),url(bg-login.jpg) center/cover no-repeat}
+body.out .ap{background:linear-gradient(rgba(14,50,30,.5),rgba(14,50,30,.62)),url(bg-panel.jpg) center/cover no-repeat!important;border:0;border-radius:26px!important;box-shadow:0 20px 60px rgba(0,0,0,.28)}
+body.out .af{background:rgba(255,255,255,.5)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:26px!important;box-shadow:0 20px 60px rgba(0,0,0,.28)!important;padding:26px 30px!important}
+body.out .af .btn,body.out .af button[type=submit]{border-radius:99px!important;background:#1f6b3f!important}
+body.out .af input,body.out .af select{border-radius:12px!important}
+body.out .af .seg{border-radius:99px!important}body.out .af .seg button{border-radius:99px!important}
+@media(min-width:760px){body.out .auth{gap:0}body.out .ap{border-radius:26px 0 0 26px!important}body.out .af{border-radius:0 26px 26px 0!important;margin:0!important}}
+
+body:not(.out) nav button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer}
+body:not(.out) nav button *{pointer-events:none}
+body:not(.out) #mt,body:not(.out) header .u .ib{touch-action:manipulation}
+
+body:not(.out) #hd{cursor:pointer}
+
+/* ===== Tünd rejim: vahid rənglər (v1.0.5) ===== */
+@media(prefers-color-scheme:dark){
+ html body:not(.out) :is(input,select,textarea),html body:not(.out) .card :is(input,select,textarea){background:rgba(255,255,255,.09)!important;color:#eef5ee!important;border:1px solid rgba(255,255,255,.2)!important;-webkit-text-fill-color:#eef5ee}
+ html body:not(.out) :is(input,textarea)::placeholder{color:rgba(238,245,238,.5)!important;-webkit-text-fill-color:rgba(238,245,238,.5)}
+ html body:not(.out) :is(input,select):disabled{opacity:.7;-webkit-text-fill-color:#cfe0d3}
+ html body:not(.out) select option{background:#17231b;color:#eef5ee}
+ body:not(.out) input[type=date]::-webkit-calendar-picker-indicator,body:not(.out) input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1)}
+ html body:not(.out) .card label,html body:not(.out) label{color:#dfeae2}
+ html body:not(.out) .btn{background:#5cc486!important;color:#0a1d12!important;border:0}
+ html body:not(.out) .btn.s,html body:not(.out) .card .btn.s{background:rgba(255,255,255,.1)!important;color:#eef5ee!important;border:1px solid rgba(255,255,255,.25)!important}
+ html body:not(.out) .btn.danger,html body:not(.out) .btn.d{background:#e57373!important;color:#1d0a0a!important}
+ html body:not(.out) .tag{color:#0a1d12}
+ html body:not(.out) .ib{background:rgba(255,255,255,.1);color:#eef5ee}
+ body:not(.out) header .u .ib{background:rgba(19,29,23,.78);color:#eef5ee;border:1px solid rgba(255,255,255,.14)}
+ body:not(.out) #mt{background:rgba(19,29,23,.78);color:#eef5ee;border:1px solid rgba(255,255,255,.14)}
+ /* pəncərələr (profil, cavab, hesabat, təhlükəsizlik) */
+ [style*="background:#fff;color:#08110b"],[style*="background:#fff;color:#222"]{background:#16221b!important;color:#e8f1ea!important;border:1px solid rgba(255,255,255,.12)}
+ :is(#pfo,#spro,#rpm,#mfl,#npo,#mpo,#pwo) [style*="background:#fff"]:not(img){background:rgba(255,255,255,.06)!important;color:#e8f1ea!important;border-color:rgba(255,255,255,.18)!important}
+ :is(#pfo,#spro,#rpm,#mfl,#npo,#mpo,#pwo)>[style*="background:#fff"]:not(img){background:#16221b!important;color:#e8f1ea!important;border:1px solid rgba(255,255,255,.12)!important}
+ :is(#pfo,#spro,#rpm,#mfl,#npo,#pwo) h2,:is(#pfo,#spro,#rpm,#mfl,#npo,#pwo) h3{color:#fff}
+ :is(#pfo,#spro,#rpm,#mfl,#npo,#pwo) label{color:#cfe0d3}
+}
+
+/* yükləmə ekranı (giriş sonrası): şirkət logosu və ya AgroPulse */
+#ldx{position:fixed;inset:0;z-index:3000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:linear-gradient(160deg,#0f2f1f,#1f6b3f 70%,#2c8a55);transition:opacity .3s}
+#ldx.hd{opacity:0;pointer-events:none}
+#ldx img{width:112px;height:112px;border-radius:28px;object-fit:contain;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+#ldx img.co{background:#fff;padding:10px}
+#ldx .ldr{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#cdf56b;animation:ldr .8s linear infinite}
+@keyframes ldr{to{transform:rotate(360deg)}}
+.rm{display:flex!important;align-items:center;gap:10px;margin:2px 0 10px;font-weight:600;cursor:pointer}
+.rm input{width:20px!important;height:20px;margin:0;accent-color:#1f6b3f;flex:none}
+/* şirkət adı: panelin aşağısında, profilin üstündə */
+body:not(.out).sbo header{padding-bottom:calc(132px + var(--sab))!important}
+body:not(.out).sbo header h1 .pill{position:fixed;left:10px;bottom:calc(76px + var(--sab));width:calc(var(--hw) - 20px);max-width:none;box-sizing:border-box;margin:0;justify-content:flex-start;z-index:101;padding:7px 12px;font-size:12.5px;display:inline-flex}
+body:not(.out).sbo header h1 .pill img.pl{flex:none}
+/* dəstək pəncərəsi: ekrana sığsın, lazım olsa içində sürüşsün */
+#spp{bottom:calc(84px + var(--sab))!important;max-height:calc(100vh - 84px - var(--sab) - var(--sat) - 16px)!important;max-height:calc(100dvh - 84px - var(--sab) - var(--sat) - 16px)!important;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;box-sizing:border-box}
+@media(max-height:560px){#spp textarea{min-height:70px}}
+
+/* super admin: şirkət seçimi də panel açıqda aşağıda, profilin üstündə */
+body:not(.out).sbo header:has(#osw) h1 .pill{display:none!important}
+body:not(.out).sbo header .u #osw{position:fixed;left:10px;bottom:calc(76px + var(--sab));width:calc(var(--hw) - 20px)!important;max-width:none;box-sizing:border-box;margin:0!important;z-index:101;padding:9px 12px!important;border-radius:999px;font-size:12.5px;background:rgba(255,255,255,.14)!important;color:#fff!important;border:1px solid rgba(255,255,255,.25)!important}
+body:not(.out).sbo header .u #osw option{color:#08110b;background:#fff}
+/* Haqqında */
+svg.ni{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.abi{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:rgba(46,125,79,.14);color:#2e7d4f;font-style:normal}
+.abi svg{width:22px;height:22px}
+.abp{line-height:1.5;margin:8px 0}
+.abg{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:14px}
+.abf{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:14px;background:rgba(46,125,79,.07);border:1px solid rgba(46,125,79,.16)}
+.abf b{display:block;font-size:15px}.abf span{display:block;font-size:13px;color:var(--mut);margin-top:2px;line-height:1.35}
+.abc{display:grid;gap:10px;margin-top:6px}
+.abn span{display:block;font-size:12px;color:var(--mut)}.abn b{font-size:18px}
+.abl{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;text-decoration:none;color:inherit;background:rgba(46,125,79,.09);border:1px solid rgba(46,125,79,.25)}
+.abl span{display:block;font-size:12px;color:var(--mut)}.abl b{display:block;font-size:16px;word-break:break-all;color:var(--ink)}
+.abt{font-size:13px;text-align:center;margin-top:4px}
+@media(prefers-color-scheme:dark){
+ html body:not(.out) .abi{background:rgba(143,227,165,.16);color:#8fe3a5}
+ html body:not(.out) .abf{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
+ html body:not(.out) .abf span,html body:not(.out) .abl span,html body:not(.out) .abn span{color:#a9bdb0}
+ html body:not(.out) .abl{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2)}
+ html body:not(.out) .abl b,html body:not(.out) .abn b{color:#fff}
+ html body:not(.out) .abt a{color:#8fd0ff}
+}
