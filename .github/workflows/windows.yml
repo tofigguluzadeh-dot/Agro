@@ -24,8 +24,15 @@ jobs:
         with:
           name: AgroPulse-windows
           path: dist/*.exe
-      - name: Releases səhifəsinə əlavə et (yalnız v* teqində)
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Versiya nömrəsi
+        id: v
+        shell: bash
+        run: node -e "console.log('ver='+require('./package.json').version)" >> $GITHUB_OUTPUT
+      - name: Releases səhifəsinə əlavə et (v<versiya>)
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: v${{ steps.v.outputs.ver }}
+          name: AgroPulse ${{ steps.v.outputs.ver }}
+          target_commitish: ${{ github.sha }}
+          make_latest: true
           files: dist/*.exe

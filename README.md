@@ -88,9 +88,12 @@ Android-də bildiriş Firebase (FCM) ilə gəlir. Quraşdırma: [`BILDIRIS_QURAS
 
 Quraşdırma: faylı açın → **Next** → qovluq seçin → **Install** → masaüstündə **AgroPulse** ikonu yaranır.
 
-**Yeni versiya çıxarmaq:** `package.json`-da `"version"`-u artırın (məs. `1.1.1`) → repo → **Releases → Draft a new release → Choose a tag** → `v1.1.1` yazın → **Create new tag** → **Publish release**. ~10 dəqiqəyə yeni `.exe` (və Android APK) həmin release-ə özü əlavə olunur.
+**Yeni versiya çıxarmaq:**
+1. `package.json` faylında `"version"`-u artırın (məs. `1.1.0` → `1.1.1`) → **Commit changes**.
+2. Repo → **Actions** → **Windows (quraşdırıcı .exe)** → **Run workflow**. İstəsəniz **Android (APK + AAB)** üçün də.
+3. ~10 dəqiqə sonra **Releases** səhifəsində `AgroPulse 1.1.1` yaranır, `.exe` (və APK) orada olur.
 
-Sınaq üçün (release-siz): repo → **Actions** → **Windows (quraşdırıcı .exe)** → **Run workflow** → bitəndə **Artifacts → AgroPulse-windows**.
+> Versiyanı artırmadan yenidən işə salsanız, eyni release-dəki fayl yenisi ilə əvəz olunur.
 
 > Quraşdırıcı rəqəmsal sertifikatla imzalanmayıb. Windows ilk dəfə "Windows protected your PC" deyə bilər: **More info → Run anyway**.
 >
@@ -104,7 +107,7 @@ Sınaq üçün (release-siz): repo → **Actions** → **Windows (quraşdırıc�
 |---|---|
 | Sayt kodu (`web/`) | Veb sayt özü yenilənir. Android/Windows üçün workflow-u yenidən işə salın və yeni APK/EXE paylayın; Play Market üçün yeni AAB yükləyin. |
 | Versiya nömrəsi | `package.json` → `"version"` (məs. `1.1.1`). Android `versionCode` hər yığılmada özü artır. |
-| Hamısını birdən yığmaq | GitHub-da **Releases → Draft a new release → Choose a tag** → `v1.1.1` yazın → **Publish**. Android və Windows workflow-ları özü başlayır. |
+| Quraşdırıcıları paylamaq | Workflow bitəndə `.exe` və APK **Releases** səhifəsinə özü düşür (4-cü bölmə). |
 
 > Android və Windows tətbiqlərində sayt faylları tətbiqin **içindədir**. Ona görə `web/` dəyişəndə istifadəçilərin yeni versiyanı alması üçün yeni APK/AAB/EXE lazımdır. Veb sayt isə dərhal yenilənir.
 
