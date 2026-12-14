@@ -84,8 +84,13 @@ Android-də bildiriş Firebase (FCM) ilə gəlir. Quraşdırma: [`BILDIRIS_QURAS
 
 ## 4. Windows proqramı
 
-1. Repo → **Actions** → **Windows (quraşdırıcı .exe)** → **Run workflow**.
-2. Bitəndə **Artifacts → AgroPulse-windows** → `AgroPulse-Setup-1.1.0.exe`.
+**Yükləmək (ən asan yol):** https://github.com/tofigguluzadeh-dot/Agro/releases/latest → **Assets** → `AgroPulse-Setup-…exe`. Bu linki müştərilərə də göndərə bilərsiniz.
+
+Quraşdırma: faylı açın → **Next** → qovluq seçin → **Install** → masaüstündə **AgroPulse** ikonu yaranır.
+
+**Yeni versiya çıxarmaq:** `package.json`-da `"version"`-u artırın (məs. `1.1.1`) → repo → **Releases → Draft a new release → Choose a tag** → `v1.1.1` yazın → **Create new tag** → **Publish release**. ~10 dəqiqəyə yeni `.exe` (və Android APK) həmin release-ə özü əlavə olunur.
+
+Sınaq üçün (release-siz): repo → **Actions** → **Windows (quraşdırıcı .exe)** → **Run workflow** → bitəndə **Artifacts → AgroPulse-windows**.
 
 > Quraşdırıcı rəqəmsal sertifikatla imzalanmayıb. Windows ilk dəfə "Windows protected your PC" deyə bilər: **More info → Run anyway**.
 >
