@@ -1,4 +1,5 @@
 name: Android (APK + AAB)
+# Repo → Actions → bu workflow → Run workflow
 
 on:
   workflow_dispatch: {}
